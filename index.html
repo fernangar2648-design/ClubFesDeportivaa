@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>CLUB FES DEPORTIVA | Campo 4</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <meta property="og:title" content="CLUB FES DEPORTIVA | Campo 4">
+    <meta property="og:description" content="Plataforma deportiva de la FES Cuautitlán">
+    <meta property="og:type" content="website">
+
+    <style>
+        :root {
+            --azul-unam: #1c3d6c;
+            --oro-unam: #d4af37;
+            --gris-claro: #f0f0f0;
+            --blanco: #ffffff;
+            --rojo-live: #dc3545;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            background-color: #e0e0e0;
+        }
+
+        /* ----- HEADER ESTILO INFORMÁTICA FESC ----- */
+        header {
+            background-color: var(--azul-unam);
+            color: white;
+            padding: 30px 10%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            flex-wrap: wrap;
+        }
+
+        .logos-container {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-right: 30px;
+        }
+
+        .logo-img {
+            height: 90px;
+            filter: brightness(0) invert(1);
+        }
+
+        .header-titles h1 {
+            font-size: 1.3rem;
+            margin: 0;
+            letter-spacing: 1px;
+            font-weight: normal;
+        }
+        .header-titles h2 {
+            font-size: 1.2rem;
+            margin: 5px 0;
+            font-weight: normal;
+        }
+        .header-titles h3 {
+            font-size: 1.3rem;
+            margin: 0;
+            font-weight: bold;
+        }
+
+        /* ----- NAVBAR CON DROPDOWN ----- */
+        nav {
+            background-color: var(--azul-unam);
+            display: flex;
+            justify-content: center;
+            padding: 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-list {
+            list-style: none;
+            display: flex;
+            margin: 0;
+            padding: 0;
+            flex-wrap: wrap;
+        }
+
+        .nav-item {
+            position: relative;
+        }
+
+        .nav-item a, .dropbtn {
+            color: white;
+            text-decoration: none;
+            padding: 15px 25px;
+            display: block;
+            font-weight: bold;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            cursor: pointer;
+            border: none;
+            background: none;
+            font-family: inherit;
+        }
+
+        .nav-item:hover > a, .nav-item:hover > .dropbtn {
+            background-color: var(--oro-unam);
+            color: var(--azul-unam);
+        }
+
+        /* ESTILO DEL MENÚ DESPLEGABLE */
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: white;
+            min-width: 250px;
+            box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+            z-index: 1;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .dropdown-content a {
+            color: #333;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            text-transform: none;
+            font-weight: normal;
+            border-bottom: 1px solid #eee;
+            transition: background-color 0.2s;
+        }
+
+        .dropdown-content a:hover {
+            background-color: #f1f1f1;
+            color: var(--azul-unam);
+        }
+
+        .nav-item:hover .dropdown-content {
+            display: block;
+        }
+
+        /* ----- CONTENEDORES DE PÁGINA ----- */
+        .container {
+            max-width: 1100px;
+            margin: 20px auto;
+            background: white;
+            padding: 40px;
+            min-height: 500px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        .page {
+            display: none;
+        }
+
+        .active-page {
+            display: block;
+        }
+
+        .section-title {
+            color: #333;
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            text-transform: uppercase;
+        }
+
+        /* ----- SECCIÓN EN VIVO Y MARCADORES ----- */
+        .live-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .video-box {
+            background: #000;
+            border-radius: 12px;
+            overflow: hidden;
+            aspect-ratio: 16/9;
+            position: relative;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .video-box iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .live-indicator {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--rojo-live);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 0.75rem;
+            animation: pulse 1.5s infinite;
+            z-index: 10;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+
+        .scoreboard {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+
+        .teams-container {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            margin: 20px 0;
+        }
+
+        .team-unit i {
+            font-size: 2.5rem;
+            color: var(--azul-unam);
+            margin-bottom: 8px;
+        }
+
+        .team-unit span {
+            display: block;
+            font-weight: bold;
+            font-size: 0.9rem;
+            max-width: 80px;
+        }
+
+        .current-score {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #333;
+        }
+
+        /* ----- TABLA DE HISTORIAL ----- */
+        .history-section {
+            margin-top: 40px;
+        }
+
+        .history-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .history-table th {
+            background: var(--azul-unam);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+        }
+
+        .history-table td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            font-size: 0.9rem;
+        }
+
+        .result-win {
+            color: #28a745;
+            font-weight: bold;
+        }
+
+        .result-loss {
+            color: #dc3545;
+            font-weight: bold;
+        }
+
+        /* ----- CENTRO DE NOTICIAS ----- */
+        .news-header-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .gold-accent {
+            width: 6px;
+            height: 28px;
+            background-color: var(--oro-unam);
+        }
+
+        .news-header-container h2 {
+            color: var(--azul-unam);
+            margin: 0;
+            font-size: 1.5rem;
+            text-transform: uppercase;
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: 1.8fr 1fr;
+            gap: 25px;
+        }
+
+        .featured-article {
+            background: white;
+            transition: 0.3s;
+        }
+
+        .featured-article:hover {
+            opacity: 0.9;
+        }
+
+        .featured-img {
+            width: 100%;
+            border-radius: 12px;
+            height: 350px;
+            object-fit: cover;
+        }
+
+        .category-tag {
+            background: var(--azul-unam);
+            color: var(--oro-unam);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            display: inline-block;
+            margin: 15px 0 10px 0;
+        }
+
+        .featured-article h3 {
+            font-size: 1.6rem;
+            color: #111;
+            margin: 10px 0;
+            font-weight: bold;
+        }
+
+        .featured-article p {
+            color: #555;
+            line-height: 1.5;
+            font-size: 0.95rem;
+        }
+
+        .side-news-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .mini-card {
+            display: flex;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+            text-decoration: none;
+            color: inherit;
+            height: 95px;
+            border: 1px solid #eee;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .mini-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 12px rgba(0,0,0,0.12);
+        }
+
+        .mini-card img {
+            width: 105px;
+            object-fit: cover;
+        }
+
+        .mini-card-info {
+            padding: 10px 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .mini-card-info h4 {
+            margin: 0;
+            color: var(--azul-unam);
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        .mini-card-info p {
+            margin: 4px 0 0 0;
+            font-size: 0.75rem;
+            color: #666;
+        }
+
+        /* ----- FOOTER ----- */
+        footer {
+            background-color: var(--azul-unam);
+            color: white;
+            padding: 40px 10%;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .footer-bottom {
+            background: #333;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-size: 0.75rem;
+        }
+
+        .btn-back {
+            background: var(--azul-unam);
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            cursor: pointer;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-family: inherit;
+            transition: background-color 0.3s;
+        }
+
+        .btn-back:hover {
+            background-color: #234c85;
+        }
+
+        @media (max-width: 850px) {
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+            .live-grid {
+                grid-template-columns: 1fr;
+            }
+            footer {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .info-container {
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .glass-card {
+            background: #ffffff;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border-left: 5px solid var(--azul-unam);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .vision-mission-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .icon-box {
+            color: var(--oro-unam);
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .commitment-box {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            border: 1px dashed #ccc;
+            margin-top: 20px;
+        }
+
+        .objectives-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .obj-card {
+            background: var(--azul-unam);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .obj-card:hover {
+            transform: translateY(-5px);
+            background: #234c85;
+        }
+        
+        .obj-card span {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: var(--oro-unam);
+            font-weight: bold;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        /* ----- ESTILOS DE LA FICHA DEL DEPORTE ----- */
+        .sport-detail-container {
+            padding: 20px;
+            color: #1c3d6c;
+        }
+
+        .badge-presencial {
+            background-color: #d4af37;
+            color: #1c3d6c;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.8rem;
+            display: inline-block;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .sport-title {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin: 0 0 20px 0;
+            color: #1c3d6c;
+        }
+
+        .sport-hero-img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .sport-description {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #444;
+            margin-bottom: 30px;
+            background: #fdfdfd;
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid #eee;
+        }
+
+        .trainer-card {
+            background-color: #1c3d6c;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .trainer-card i {
+            font-size: 2rem;
+            color: #d4af37;
+        }
+
+        .trainer-info span {
+            display: block;
+            font-size: 0.8rem;
+            opacity: 0.9;
+        }
+
+        .trainer-info strong {
+            font-size: 1.1rem;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .data-card {
+            border: 1px solid #ddd;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .card-header {
+            padding: 15px 20px;
+            border-bottom: 2px solid #d4af37;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.1rem;
+            background-color: #f8f9fa;
+        }
+
+        .card-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .card-table th {
+            background-color: #1c3d6c;
+            color: white;
+            text-align: left;
+            padding: 12px 20px;
+            font-size: 0.9rem;
+        }
+
+        .card-table td {
+            padding: 12px 20px;
+            border-bottom: 1px solid #eee;
+            font-size: 0.95rem;
+        }
+
+        .price-green {
+            color: #28a745;
+            font-weight: bold;
+        }
+
+        .footer-notes {
+            margin-top: 20px;
+            font-size: 0.85rem;
+            color: #666;
+            font-style: italic;
+        }
+
+        @media (max-width: 768px) {
+            .vision-mission-grid {
+                grid-template-columns: 1fr;
+            }
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+            header {
+                flex-direction: column;
+                padding: 20px 5%;
+            }
+            .logos-container {
+                margin-right: 0;
+                margin-bottom: 20px;
+            }
+            .container {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logos-container">
+        <img src="https://congresomatematicas.cuautitlan2.unam.mx/src/logoFESC.png" alt="Logo FESC" class="logo-img">
+        <img src="https://fa.unam.mx/archivos/uploads/8/1/1/0/8110907/_2634443.png" alt="Logo UNAM" class="logo-img">
+    </div>
+    <div class="header-titles">
+        <h1>UNIVERSIDAD NACIONAL AUTÓNOMA DE MÉXICO</h1>
+        <h2>FACULTAD DE ESTUDIOS SUPERIORES CUAUTITLÁN</h2>
+        <h3>CLUB FES DEPORTIVA CAMPO 4</h3>
+    </div>
+</header>
+
+<nav>
+    <ul class="nav-list">
+        <li class="nav-item"><a href="#" onclick="showPage('inicio')"><i class="fas fa-home"></i></a></li>
+        <li class="nav-item"><a href="#" onclick="showPage('envivo')">EN VIVO</a></li>
+        <li class="nav-item"><a href="#" onclick="showPage('nosotros')">NOSOTROS</a></li>
+        <li class="nav-item"><a href="#" onclick="showPage('mision')">MISIÓN Y VISIÓN</a></li>
+        <li class="nav-item"><a href="#" onclick="showPage('objetivos')">OBJETIVOS</a></li>
+        <li class="nav-item">
+            <button class="dropbtn" onclick="toggleDropdown(event)">DEPORTES <i class="fas fa-caret-down"></i></button>
+            <div class="dropdown-content" id="sportsDropdown"></div>
+        </li>
+    </ul>
+</nav>
+
+<div class="container">
+    <div id="inicio" class="page active-page">
+        <div class="news-header-container">
+            <div class="gold-accent"></div>
+            <h2>NOTICIAS RECIENTES</h2>
+        </div>
+
+        <div class="news-grid">
+            <div class="featured-article">
+                <a href="https://deporte.unam.mx/index.php/becas" target="_blank" style="text-decoration: none; color: inherit;">
+                    <img src="https://deporte.unam.mx/images/becas-alumnos-representativos/0-becas-rep-2026-2-resultados.jpg" class="featured-img" alt="Becas Deportivas">
+                    <div class="category-tag">BECAS 2026</div>
+                    <h3>Becas para Deportistas de Equipos Representativos</h3>
+                    <p>Apoyo económico para alumnos deportistas que representan a la UNAM. Consulta los requisitos y fechas de registro para este ciclo escolar.</p>
+                </a>
+            </div>
+
+            <div class="side-news-list">
+                <a href="https://pumas.mx/noticias/3363/roberto-medina-nuevo-entrenador-de-pumas-femenil" target="_blank" class="mini-card">
+                    <img src="https://pumas.mx/assets/img/noticias/f3c733982acc1cf9cd4884c5de5b2353_portada.jpg" alt="Pumas Femenil">
+                    <div class="mini-card-info">
+                        <h4>Nuevo DT Pumas Femenil</h4>
+                        <p>Roberto Medina asume la dirección técnica de las auriazules.</p>
+                    </div>
+                </a>
+
+                <a href="https://www.youtube.com/watch?v=x2HB-41HwTY" target="_blank" class="mini-card">
+                    <img src="https://img.youtube.com/vi/x2HB-41HwTY/0.jpg" alt="Video Deporte UNAM">
+                    <div class="mini-card-info">
+                        <h4>Orgullo Universitario</h4>
+                        <p>Mira los momentos destacados del deporte auriazul.</p>
+                    </div>
+                </a>
+
+                <a href="https://deporte.unam.mx/index.php/component/content/article/taekwondo-auriazul-escenario-mundial?catid=32&Itemid=101" target="_blank" class="mini-card">
+                    <img src="https://deporte.unam.mx/images/fotos-notas/2026_MAYO_14_a1.jpeg#joomlaImage://local-images/fotos-notas/2026_MAYO_14_a1.jpeg?width=1600&height=1066" alt="Taekwondo UNAM">
+                    <div class="mini-card-info">
+                        <h4>Taekwondo en Escenario Mundial</h4>
+                        <p>Atletas universitarios brillan en competencias internacionales.</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+<div id="envivo" class="page">
+        <h2 class="section-title">Centro de Transmisión en Vivo</h2>
+        
+        <div class="live-grid">
+            <div class="video-box">
+                <div class="live-indicator">● TRANSMISIÓN EN DIRECTO</div>
+                <iframe src="https://www.youtube.com/embed/live_stream?channel=UCXXXXXXXXX" allowfullscreen></iframe>
+            </div>
+
+            <div class="scoreboard">
+                <h4 style="color: var(--azul-unam); margin: 0;">Fútbol Asociación</h4>
+                <p style="font-size: 0.7rem; color: #666; margin-bottom: 10px;">Interfacultades - 2do Tiempo</p>
+                
+                <div class="teams-container">
+                    <div class="team-unit">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>FES Cuautitlán</span>
+                    </div>
+                    <div class="current-score" id="live-score">2 - 1</div>
+                    <div class="team-unit">
+                        <i class="fas fa-shield-alt" style="color: #ccc;"></i>
+                        <span>FES Aragón</span>
+                    </div>
+                </div>
+                <p style="color: var(--rojo-live); font-weight: bold; font-size: 0.8rem;">Minuto: 72'</p>
+            </div>
+        </div>
+
+        <div class="history-section">
+            <h3 style="color: var(--azul-unam);"><i class="fas fa-history"></i> Historial de Competencias Recientes</h3>
+            <table class="history-table">
+                <thead>
+                    <tr>
+                        <th>Fecha</th>
+                        <th>Deporte</th>
+                        <th>Rival</th>
+                        <th>Resultado</th>
+                        <th>Estatus</th>
+                    </tr>
+                </thead>
+                <tbody id="history-rows">
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+
+       <div id="nosotros" class="page">
+        <div class="info-container">
+            <h2 class="section-title">Nuestra Identidad</h2>
+            <div class="glass-card">
+                <p><strong>Club FES Deportiva</strong> surge como una iniciativa estudiantil de vanguardia dentro de la <strong>Facultad de Estudios Superiores Cuautitlán, Campo 4</strong>. Nuestra razón de ser es fortalecer el sentido de pertenencia y la cultura física de la comunidad universitaria.</p>
+                
+                <p>Actuamos como un vínculo estratégico, ágil y confiable entre la coordinación deportiva y los alumnos, garantizando que la información trascienda las aulas y llegue a cada estudiante de manera oportuna.</p>
+
+                <div class="commitment-box">
+                    <strong><i class="fas fa-shield-alt"></i> Nuestro Compromiso de Calidad:</strong><br>
+                    A diferencia de los canales estáticos, nos enfocamos en la resiliencia tecnológica y la mejora continua. Mitigamos los retos de actualización mediante un mantenimiento técnico proactivo, asegurando que la comunidad siempre cuente con datos oficiales verificados, horarios precisos y una plataforma en constante evolución.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="mision" class="page">
+        <div class="info-container">
+            <h2 class="section-title">Filosofía Institucional</h2>
+            <div class="vision-mission-grid">
+                <div class="glass-card">
+                    <div class="icon-box"><i class="fas fa-bullseye"></i></div>
+                    <h3>Misión</h3>
+                    <p>Difundir y dar a conocer las actividades y eventos deportivos de la comunidad de la FESC, dirigida a estudiantes y personas interesadas en los deportes universitarios, mediante una pagina web, que comparta información y contenido multimedia que fomenten la participación y el interés por las actividades deportivas dentro de la facultad.</p>
+                </div>
+                
+                <div class="glass-card">
+                    <div class="icon-box"><i class="fas fa-eye"></i></div>
+                    <h3>Visión</h3>
+                    <p>Ser una plataforma digital reconocida dentro de la comunidad estudiantil por su confiabilidad y compromiso en la difusión de actividades deportivas, consolidándose como un canal oficial respaldado por la institución. Se busca fomentar la participación activa, el bienestar y la integración de los estudiantes, ampliando su alcance a toda la FES-C4 y, en un plazo de 5 años ampliarse a otras sedes como Campo 1, impactando positivamente en la salud y el desarrollo de la comunidad.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="objetivos" class="page">
+        <div class="info-container">
+            <h2 class="section-title">Estrategia de Crecimiento</h2>
+            <div class="objectives-grid">
+                <div class="obj-card">
+                    <span>Corto Plazo</span>
+                    <h4>Alcance Integral</h4>
+                    <p>Lograr la cobertura total de los eventos deportivos de la FESC y obtener el reconocimiento de todas las licenciaturas de Campo 4.</p>
+                </div>
+                
+                <div class="obj-card">
+                    <span>Mediano Plazo (1-5 años)</span>
+                    <h4>Liderazgo en FES</h4>
+                    <p>Posicionarnos como el referente informativo deportivo número uno entre las Facultades de Estudios Superiores de la UNAM, destacando por nuestras transmisiones y calidad de contenido.</p>
+                </div>
+
+                <div class="obj-card">
+                    <span>Largo Plazo</span>
+                    <h4>Unificación Universitaria</h4>
+                    <p>Evolucionar hacia la plataforma central de difusión para todos los eventos deportivos de las Facultades de la UNAM, integrando cada campus en una sola red informativa.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="deporte-detalle" class="page">
+        <button class="btn-back" onclick="showPage('inicio')"><i class="fas fa-arrow-left"></i> VOLVER AL INICIO</button>
+        
+        <div class="sport-detail-container">
+            <div class="badge-presencial">Actividad Presencial</div>
+            <h1 id="det-titulo" class="sport-title">Deporte</h1>
+            
+            <img id="det-imagen" src="" alt="Imagen Deporte" class="sport-hero-img">
+
+            <p id="det-descripcion" class="sport-description">
+            </p>
+
+            <div class="trainer-card">
+                <i class="fas fa-user-tie"></i>
+                <div class="trainer-info">
+                    <span>Entrenador Responsable:</span>
+                    <strong id="det-profesor">Profesor</strong>
+                </div>
+            </div>
+
+            <div class="info-grid">
+                <div class="data-card">
+                    <div class="card-header">
+                        <i class="fas fa-calendar-alt" style="color: #1c3d6c;"></i> Horarios de Entrenamiento
+                    </div>
+                    <table class="card-table">
+                        <thead>
+                            <tr><th>Días</th><th>Horario</th></tr>
+                        </thead>
+                        <tbody id="tabla-horarios-body"></tbody>
+                    </table>
+                    <div style="padding: 10px 20px; font-size: 0.8rem; background: #f9f9f9;">
+                        <strong>Ubicación:</strong> <span id="det-ubicacion">Cancha</span>
+                    </div>
+                </div>
+
+                <div class="data-card">
+                    <div class="card-header">
+                        <i class="fas fa-hand-holding-usd" style="color: #d4af37;"></i> Cuotas de Recuperación
+                    </div>
+                    <table class="card-table">
+                        <thead><tr><th>Usuario</th><th>Costo Semestral</th></tr></thead>
+                        <tbody>
+                            <tr><td>Alumnos Vigentes</td><td class="price-green">Sin Costo</td></tr>
+                            <tr><td>Exalumnos (Credencial)</td><td><strong>$350.00 MXN</strong></td></tr>
+                            <tr><td>Trabajadores/Académicos</td><td><strong>$200.00 MXN</strong></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+               <div class="card-header"><i class="fas fa-info-circle"></i> Requisitos Generales</div>
+                    <div style="padding: 20px; font-size: 0.9rem; line-height: 1.6;">
+                        • Ser alumno vigente de la FESC.<br>
+                        • Presentar examen médico de la UNAM, IMSS o ISSSTE. <br>
+                        • Ropa deportiva adecuada.<br>
+                        • Credencial de alumno.
+       
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<footer>
+    <div><strong>DIRECCIÓN</strong><br>Edificio de Extensión Universitaria.<br>Carretera Cuautitlán Teoloyucan Km 2.5, San Sebastián Xhala, 54714, Cuautitlán Izcalli, Estado de México.</div>
+    <div><strong>CONTACTO</strong><br>Responsable: Lic. Oscar Alfonso Orduño Yáñez<br>Tel: 55 5623 1813<br>deportes@cuautitlan.unam.mx</div>
+    <div><strong>AVISO DE PRIVACIDAD</strong><br>© 2026 Club FES Deportiva. Hecho por alumnos para alumnos.</div>
+</footer>
+
+<script>
+    let dropdownOpen = false;
+
+    const historialCompetencias = [
+        { fecha: "03/05/2026", deporte: "Baloncesto", rival: "FES Acatlán", marcador: "85 - 80", estatus: "Ganado" },
+        { fecha: "01/05/2026", deporte: "Voleibol", rival: "Fac. Química", marcador: "2 - 3", estatus: "Perdido" },
+        { fecha: "28/04/2026", deporte: "Fútbol Rápido", rival: "FES Iztacala", marcador: "4 - 1", estatus: "Ganado" },
+        { fecha: "25/04/2026", deporte: "Tocho Bandera", rival: "Prepa 5", marcador: "12 - 0", estatus: "Ganado" }
+    ];
+
+    const deportes = {
+        "Boxeo": {
+            p: "Alondra Estela Prado Nava",
+            u: "Gimnasio (Salón 1)",
+            img: "https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?q=80&w=1000",
+            d: "El boxeo universitario en la FESC no solo es combate; es una disciplina de alto rendimiento que forja el carácter. Aprenderás desde la postura básica y el vendaje correcto hasta combinaciones avanzadas de golpeo (jab, cross, hook) y técnicas defensivas de esquiva. Es ideal para mejorar la explosividad, la coordinación motriz y liberar el estrés académico a través de un entrenamiento cardiovascular intenso y seguro.",
+            h: [
+                {d: "Martes y Jueves", t: "12:00 a 13:30 / 17:00 a 19:30"},
+                {d: "Viernes", t: "13:00 a 14:30 / 14:30 a 16:00"}
+            ]
+        },
+        "Karate": {
+            p: "Vidal Briones García",
+            u: "Gimnasio (Tatami y Salón 2)",
+            img: "https://www.urbanfisio.com/wp-content/uploads/2021/09/lesiones-karate-urbanfisio-5.jpg",
+            d: "Basado en el estilo Shotokan, el Karate Do es un arte marcial que busca el equilibrio entre cuerpo y mente. En nuestras clases practicarás Kihon (fundamentos), Kata (formas) y Kumite (combate reglado). Se enfatiza el desarrollo de la fuerza muscular, la flexibilidad y, sobre todo, los valores de respeto, cortesía y autodisciplina fundamentales en la vida universitaria.",
+            h: [{d: "Martes y Jueves", t: "09:00 a 14:30"}]
+        },
+        "Kendo": {
+            p: "Vidal Briones García",
+            u: "Gimnasio (Tatami y Salón 2)",
+            img: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/19/3c/44/6b/exciting-cultural-experience.jpg?w=900&h=500&s=1",
+            d: "El 'Camino del Sable' es una disciplina japonesa moderna que utiliza armaduras protectoras (Bogu) y sables de bambú (Shinai). En la FESC, el Kendo ofrece una experiencia única para desarrollar una postura impecable, velocidad de reacción y una gran fortaleza mental. Es un deporte de mucha etiqueta y tradición que ayuda a concentrar la energía vital (Ki) en cada movimiento.",
+            h: [{d: "Martes y Jueves", t: "09:00 a 14:30"}]
+        },
+        "Lima Lama": {
+            p: "Eréndira Hernández Rojas",
+            u: "Gimnasio (Tatami)",
+            img: "https://images.unsplash.com/photo-1555597673-b21d5c935865?q=80&w=1000",
+            d: "Conocido como 'La Mano de la Sabiduría', el Lima Lama es un sistema de defensa personal polinesio adaptado a la actualidad. Se caracteriza por sus movimientos fluidos de manos y pies que parecen una danza pero son de gran efectividad técnica. En este taller desarrollarás agilidad mental para resolver situaciones de conflicto y una coordinación rítmica superior.",
+            h: [
+                {d: "Lunes y Miércoles", t: "09:00 a 12:00"},
+                {d: "Viernes", t: "08:00 a 12:00"}
+            ]
+        },
+        "Tae Kwon Do": {
+            p: "Joel Medina / Miguel Ángel Luna",
+            u: "Gimnasio (Salón 1 y Tatami)",
+            img: "https://www.tagoya.com/blog/wp-content/uploads/2025/12/taekwondo.jpg",
+            d: "Disciplina olímpica de origen coreano famosa por su espectacular uso de patadas. En la FESC contamos con grupos que van desde principiantes hasta cintas negras competitivos. El entrenamiento incluye técnicas de combate (Kyorugi) y formas (Poomsae), enfocándose en mejorar la elasticidad, el control de la respiración y la perseverancia deportiva.",
+            h: [{d: "Lunes a Viernes", t: "12:00 a 16:00 (Varía por grupo)"}]
+        },
+        "Baloncesto": {
+            p: "Oscar Alfonso Orduño Yáñez",
+            u: "Cancha de Basquetbol",
+            img: "https://images.unsplash.com/photo-1546519638-68e109498ffc?q=80&w=1000",
+            d: "Únete a las quintetas de los Pumas FESC. El baloncesto fomenta el trabajo en equipo bajo presión, la visión de campo y la resistencia aeróbica. Aprenderás fundamentos de bote, tiro de media y larga distancia, así como tácticas defensivas de zona y hombre a hombre. Contamos con ramas varonil y femenil para representar a la facultad en torneos interfacultades.",
+            h: [{d: "Martes y Jueves", t: "14:00 a 15:30"}]
+        },
+        "Beisbol y sofbol": {
+            p: "Ricardo López Méndez",
+            u: "Campo de Béisbol",
+            img: "https://blog.laminasyaceros.com/hubfs/OIP%20(4)-2.jfif",
+            d: "El 'Rey de los Deportes' tiene un lugar especial en Campo 4. En nuestras prácticas trabajamos el fildeo, el bateo controlado, el corrido de bases y la estrategia de pitcheo. El Softbol es una excelente opción integradora con reglas dinámicas. Es un deporte que requiere alta concentración mental y coordinación óculo-manual para dominar el diamante.",
+            h: [{d: "Lunes a Jueves", t: "12:00 a 14:00"}]
+        },
+        "Futbol americano": {
+            p: "Michel Morales / Horacio Peralta",
+            u: "Campo atrás del Gym",
+            img: "https://images.unsplash.com/photo-1566577739112-5180d4bf9390?q=80&w=1000",
+            d: "Forma parte de la tradición de fútbol americano de la UNAM. Este deporte de contacto desarrolla una fuerza física integral, disciplina estratégica y un sentido de lealtad único. Las prácticas incluyen acondicionamiento de alta intensidad, estudio de jugadas en el 'playbook' y técnica de tacleo seguro para competir al más alto nivel universitario.",
+            h: [{d: "Lunes a Viernes", t: "14:00 a 16:00"}]
+        },
+        "Tocho bandera": {
+            p: "Pablo Villanueva",
+            u: "Campo atrás del Gym",
+            img: "https://img.olympics.com/images/image/private/t_s_pog_staticContent_hero_xl/f_auto/primary/kapayawnxzycmihava1c",
+            d: "La versión sin contacto del fútbol americano que gana más adeptos cada día. Es un deporte de pura velocidad, agilidad y lectura de jugadas. Ideal para quienes buscan desarrollar habilidades de recepción y pase en un ambiente de compañerismo. Participamos activamente en la liga interfacultades con equipos mixtos, femeniles y varoniles.",
+            h: [{d: "Lunes a Viernes", t: "14:00 a 16:00"}]
+        },
+        "Futbol": {
+            p: "Dagoberto Riaño / Alfredo Pérez",
+            u: "Campo de Fútbol",
+            img: "https://images.unsplash.com/photo-1574629810360-7efbbe195018?q=80&w=1000",
+            d: "El deporte con más historia en nuestra facultad. El taller de fútbol asociación se enfoca en la técnica individual, el control de balón, pases de precisión y táctica grupal. Buscamos formar jugadores inteligentes que entiendan el juego colectivo. Es el espacio perfecto para representar con orgullo los colores azul y oro en la cancha grande.",
+            h: [
+                {d: "Lunes, Miércoles y Viernes", t: "10:00 a 17:00 (Varía rama)"},
+                {d: "Martes", t: "11:00 a 18:00"}
+            ]
+        },
+        "Voleibol": {
+            p: "Luis Manuel Vivas Amador",
+            u: "Cancha de Voleibol",
+            img: "https://deporte.unam.mx/images/fotos-notas/2019mar25_3.jpg#joomlaImage://local-images/fotos-notas/2019mar25_3.jpg?width=450&height=300",
+            d: "Un deporte de reflejos extremos y comunicación constante. En el voleibol de la FESC aprenderás la técnica del voleo, el golpe bajo, el saque (tenis o potencia) y el remate. Se trabaja mucho la potencia de salto y la agilidad lateral. Es una disciplina excelente para fomentar la integración y la respuesta rápida ante situaciones dinámicas.",
+            h: [{d: "Lunes a Viernes", t: "13:00 a 17:00"}]
+        },
+        "Ajedrez": {
+            p: "Victor Hugo Olmos",
+            u: "Club de Ajedrez",
+            img: "https://images.unsplash.com/photo-1529699211952-734e80c4d42b?q=80&w=1000",
+            d: "El gimnasio de la mente. En el taller de ajedrez analizamos aperturas, tácticas de medio juego y finales complejos. Esta disciplina desarrolla el pensamiento lógico-matemático, la gestión de la paciencia y la toma de decisiones bajo presión. Organizamos torneos internos frecuentes para medir tu progreso y clasificar a competencias estatales.",
+            h: [{d: "Lunes, Martes y Jueves", t: "12:00 a 17:00"}]
+        },
+        "Atletismo": {
+            p: "Hiram Lara / Nara Medina",
+            u: "Pista de Atletismo",
+            img: "https://journey.app/blog/wp-content/uploads/2023/06/atletismo.jpg",
+            d: "La base de toda actividad física. Ofrecemos entrenamiento especializado en carreras de velocidad (100m, 200m), medio fondo, saltos y lanzamientos. El atletismo en la FESC te ayudará a mejorar tu técnica de carrera, capacidad pulmonar y potencia muscular, siendo el complemento ideal para cualquier otro deporte o para mejorar tu salud general.",
+            h: [{d: "Lunes a Viernes", t: "11:00 a 16:00"}]
+        },
+        "Tenis": {
+            p: "Jorge Morales Narváez",
+            u: "Cancha de Tenis",
+            img: "https://plus.unsplash.com/premium_photo-1666913667082-c1fecc45275d?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8dGVubmlzfGVufDB8fDB8fHww",
+            d: "Deporte de precisión y resistencia. En nuestras canchas de Campo 4 aprenderás desde el agarre de la raqueta (Western o Continental) hasta el dominio del drive, el revés y el servicio. Es un excelente ejercicio para trabajar la concentración individual y la resistencia aeróbica, permitiéndote competir en torneos de singles y dobles.",
+            h: [{d: "Lunes a Viernes", t: "12:00 a 15:00 (Varía día)"}]
+        },
+        "Zumba": {
+            p: "Jeymy Nancy Cazares Arellano",
+            u: "Gimnasio (Salón 2)",
+            img: "https://images.unsplash.com/photo-1524594152303-9fd13543fe6e?q=80&w=1000",
+            d: "Convierte el ejercicio en una fiesta. Zumba combina ritmos latinos como salsa, merengue y reggaetón con ejercicios de tonificación. Es la actividad ideal para mejorar la coordinación, quemar calorías de forma divertida y mejorar el estado anímico. No importa tu nivel de baile, lo importante es mantener el ritmo y disfrutar de la energía grupal.",
+            h: [{d: "Lunes a Jueves", t: "11:00 a 16:00 (Varía estilo)"}]
+        },
+        "Crosssfit": {
+            p: "Héctor González Muñoz",
+            u: "Edificio A-12",
+            img: "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=1000",
+            d: "Entrenamiento funcional de alta intensidad que prepara tu cuerpo para cualquier desafío físico. En el Box de la FESC trabajamos con movimientos variados que incluyen levantamiento de peso, calistenia, remo y saltos. Es una comunidad de apoyo mutuo donde cada 'WOD' (entrenamiento del día) te empuja a superar tus propias marcas personales.",
+            h: [{d: "Lunes a Viernes", t: "10:00 a 11:00 / 13:00 a 16:00"}]
+        },
+        "Pesas": {
+            p: "Arturo Nicolas / Juan Carlos Camacho",
+            u: "Gimnasio de Pesas",
+            img: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1000",
+            d: "Entrenamiento de fuerza sistematizado. Nuestro gimnasio cuenta con equipo para hipertrofia y fuerza máxima. Los instructores te guiarán en el uso correcto de máquinas y pesos libres para evitar lesiones y maximizar resultados. Ideal para quienes buscan mejorar su estética corporal, fortalecer su estructura ósea o complementar su rendimiento en otros deportes.",
+            h: [{d: "Lunes a Viernes", t: "07:00 a 20:00 (Varía instructor)"}]
+        },
+        "Spinning": {
+            p: "Perla Ivonne Bello Martínez",
+            u: "Edificio A-12",
+            img: "https://images.unsplash.com/photo-1534258936925-c58bed479fcb?q=80&w=1000",
+            d: "Ciclismo de interior de alta energía. En estas sesiones simulamos terrenos variados, subidas y sprints al ritmo de música motivadora. Es uno de los mejores entrenamientos cardiovasculares para fortalecer el tren inferior (piernas y glúteos) y mejorar la resistencia sin impacto en las articulaciones. Ideal para despejar la mente después de clases largas.",
+            h: [{d: "Lunes, Miércoles y Viernes", t: "13:00 a 14:55"}]
+        },
+        "Yoga": {
+            p: "Mara Lorean Martínez Suarez",
+            u: "Gimnasio",
+            img: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=1000",
+            d: "Un refugio de paz en la vida universitaria. A través de la práctica de Asanas (posturas) y Pranayama (respiración), el Yoga te ayudará a mejorar la flexibilidad, corregir la postura afectada por las horas de estudio y reducir los niveles de cortisol (estrés). Es una disciplina que integra salud física y bienestar emocional de manera armoniosa.",
+            h: [{d: "Lunes y Martes", t: "09:00 a 11:00 / 17:00 a 19:00"}]
+        }
+    };
+
+
+    function toggleDropdown(event) {
+        event.preventDefault();
+        event.stopPropagation();
+        const dropdown = document.getElementById('sportsDropdown');
+        
+        if (dropdown.style.display === 'block') {
+            dropdown.style.display = 'none';
+            dropdownOpen = false;
+        } else {
+            dropdown.style.display = 'block';
+            dropdownOpen = true;
+        }
+    }
+
+    document.addEventListener('click', function(event) {
+        const dropdown = document.getElementById('sportsDropdown');
+        const dropbtn = document.querySelector('.dropbtn');
+        
+        if (dropdownOpen && !dropdown.contains(event.target) && !dropbtn.contains(event.target)) {
+            dropdown.style.display = 'none';
+            dropdownOpen = false;
+        }
+    });
+
+    function renderMenus() {
+        const dropdown = document.getElementById('sportsDropdown');
+        const deportesOrdenados = Object.keys(deportes).sort();
+        
+        deportesOrdenados.forEach(nombre => {
+            const a = document.createElement('a');
+            a.href = "#";
+            a.innerText = nombre;
+            a.onclick = function(e) {
+                e.preventDefault();
+                showSport(nombre);
+                dropdown.style.display = 'none';
+                dropdownOpen = false;
+            };
+            dropdown.appendChild(a);
+        });
+    }
+
+    function showPage(id) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active-page'));
+        const pageElement = document.getElementById(id);
+        if (pageElement) {
+            pageElement.classList.add('active-page');
+            window.scrollTo(0, 0);
+            
+            if (id === 'envivo') {
+                renderHistory();
+            }
+        }
+    }
+
+    function renderHistory() {
+        const tbody = document.getElementById('history-rows');
+        if (tbody) {
+            tbody.innerHTML = historialCompetencias.map(c => `
+                <tr>
+                    <td>${c.fecha}</td>
+                    <td><strong>${c.deporte}</strong></td>
+                    <td>${c.rival}</td>
+                    <td>${c.marcador}</td>
+                    <td class="${c.estatus === 'Ganado' ? 'result-win' : 'result-loss'}">${c.estatus}</td>
+                </tr>
+            `).join('');
+        }
+    }
+
+    function showSport(nombre) {
+        const data = deportes[nombre];
+        if (!data) return;
+
+        document.getElementById('det-titulo').innerText = nombre;
+        document.getElementById('det-profesor').innerText = data.p;
+        document.getElementById('det-ubicacion').innerText = data.u;
+        document.getElementById('det-descripcion').innerText = data.d;
+        document.getElementById('det-imagen').src = data.img;
+
+        const tbody = document.getElementById('tabla-horarios-body');
+        tbody.innerHTML = "";
+        
+        data.h.forEach(item => {
+            const row = document.createElement('tr');
+            row.innerHTML = `<td>${item.d}</td><td>${item.t} hrs</td>`;
+            tbody.appendChild(row);
+        });
+
+        showPage('deporte-detalle');
+    }
+
+    window.onload = function() {
+        renderMenus();
+        document.getElementById('sportsDropdown').style.display = 'none';
+    };
+</script>
+
+</body>
+</html>
